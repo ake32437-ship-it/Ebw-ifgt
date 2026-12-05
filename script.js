@@ -234,7 +234,7 @@ const scrapbookPages = [
 
      <img src="IMG-20261206-WA0000.jpg" class="memory-photo">
 
-     <p>Beberapa kenangan kecil yang selalu punya tempat spesial.</p>
+     <p>Semoga yang di cita citakan tercapai dan sehat selalu.</p>
 
      <div class="decoration">📷 💕 🌷</div>`,
 
