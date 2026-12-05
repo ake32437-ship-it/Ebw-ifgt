@@ -22,6 +22,29 @@
                 </div>
                 <div class="envelope-flap"></div>
                 <div class="envelope-front"></div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Birthday Gift ❤️</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <!-- HALAMAN SURAT -->
+    <section id="letterPage" class="page active">
+        <div class="letter-container">
+            <p class="small-title">A SPECIAL MESSAGE FOR YOU</p>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter-paper">
+                    <span>💌</span>
+                    <p>A little surprise</p>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
                 <div class="envelope-heart">♥</div>
             </div>
 
@@ -89,66 +112,110 @@
 
 
     <!-- HALAMAN PRANK -->
-    
-<section id="prankPage" class="page">
-    <div class="content">
-        <p class="small-title">CONGRATULATIONS!</p>
-        <h1>YOU WON! 🎉</h1>
+    <section id="prankPage" class="page">
+        <div class="content">
+            <p class="small-title">CONGRATULATIONS!</p>
+            <h1>YOU WON! 🎉</h1>
 
-        <div class="iphone">📱</div>
+            <div class="iphone">📱</div>
 
-        <h2>iPhone 13 Pro Max!</h2>
+            <h2>iPhone 13 Pro Max!</h2>
 
-        <p id="prankText">
-            Hadiah sedang diproses...
-        </p>
+            <p id="prankText">
+                Hadiah sedang diproses...
+            </p>
 
-        <div class="loading-bar">
-            <div id="loadingProgress"></div>
-        </div>
+            <div class="loading-bar">
+                <div id="loadingProgress"></div>
+            </div>
 
-        <div id="deliveryArea" class="hidden">
-            <p>📦 Paket siap dikirim!</p>
-            <button class="button" onclick="tapDelivery()">
-                KETUK 3X UNTUK MELANJUTKAN
+            <div id="deliveryArea" class="hidden">
+                <p>📦 Paket siap dikirim!</p>
+
+                <button class="button" onclick="tapDelivery()">
+                    KETUK 3X UNTUK MELANJUTKAN
+                </button>
+
+                <p id="deliveryCounter">Ketukan: 0 / 3</p>
+            </div>
+
+            <h2 id="prankReveal" class="hidden">
+                HAHAHA KENA PRANK! 🤣
+            </h2>
+
+            <button id="prankButton" class="button hidden"
+                onclick="goToRealGift()">
+                AMBIL HADIAH ASLI 🎁
             </button>
-            <p id="deliveryCounter">Ketukan: 0 / 3</p>
         </div>
-
-        <h2 id="prankReveal" class="hidden">
-            HAHAHA KENA PRANK! 🤣
-        </h2>
-
-        <button id="prankButton" class="button hidden"
-            onclick="goToRealGift()">
-            AMBIL HADIAH ASLI 🎁
-        </button>
-    </div>
-</section>
+    </section>
 
 
     <!-- HALAMAN HADIAH ASLI -->
-    <section id="realGiftPage" class="page">
-        <div class="content">
-            <p class="small-title">THE REAL SURPRISE</p>
+    
+<section id="realGiftPage" class="page">
+    <div class="content">
 
+        <p class="small-title">THE REAL SURPRISE</p>
+
+        <!-- HADIAH ASLI -->
+        <div id="realGiftIntro">
             <h1>HAHAHA KENA PRANK! 🤣</h1>
 
             <p class="description">
                 Tenang, masih ada hadiah asli buat kamu!
             </p>
 
-            <div class="real-gift">🎁</div>
+            <div class="real-gift"
+                 onclick="revealScrapbook()">
+                🎁
+            </div>
 
             <h2>Surprise! ❤️</h2>
 
-            <p>
-                Semoga kamu suka dengan hadiah ini.
-                Jangan lupa bahagia selalu!
-            </p>
+            <p>Klik kotak hadiah untuk membuka kejutan!</p>
         </div>
-    </section>
 
-    <script src="script.js"></script>
+        <!-- SCRAPBOOK TERSEMBUNYI -->
+        <div id="scrapbook" class="scrapbook hidden">
+
+            <div class="book-cover">
+                <div class="cover-icon">📖</div>
+
+                <h1>Our Little Memories</h1>
+
+                <p>A book made just for you ❤️</p>
+
+                <button class="button" onclick="openScrapbook()">
+                    Buka Scrapbook 💗
+                </button>
+            </div>
+
+            <div id="bookPages" class="book-pages hidden">
+
+                <div class="book-paper">
+                    <div id="pageContent"></div>
+                    <span id="pageNumber"></span>
+                </div>
+
+                <div class="page-buttons">
+                    <button onclick="changePage(-1)">
+                        ← Sebelumnya
+                    </button>
+
+                    <button onclick="changePage(1)">
+                        Selanjutnya →
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <script src="Script.js"></script>
 </body>
 </html>
