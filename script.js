@@ -226,9 +226,9 @@ const scrapbookPages = [
 
      <img src="IMG-20240829-WA0001.jpg" class="memory-photo">
 
-     <p>Selamat ulang tahun! Semoga selalu bahagia, sehat, dan dikelilingi orang-orang baik.</p>
+     <p>Selamat ulang tahun! moga sehat selalu, kurangi marah marahnya nanti cepet tua sama jangan lupa mandi😝.</p>
 
-     <div class="decoration">🎀 🌸 💗</div>`,
+     <div class="decoration">😝 😁 🎵</div>`,
 
     `<h2>Our Memories 📸</h2>
 
