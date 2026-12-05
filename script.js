@@ -1,3 +1,8 @@
+
+ // ===================================
+ // NAVIGASI HALAMAN UTAMA
+ // ===================================
+
 const pages = [
     "letterPage",
     "greetingPage",
@@ -14,7 +19,11 @@ function showPage(id) {
     document.getElementById(id).classList.add("active");
 }
 
-// AMPLOP
+
+// ===================================
+// AMPLOP SURAT
+// ===================================
+
 function openLetter() {
     const envelope = document.getElementById("envelope");
 
@@ -25,7 +34,11 @@ function openLetter() {
     }, 1100);
 }
 
-// UCAPAN
+
+// ===================================
+// UCAPAN ULANG TAHUN
+// ===================================
+
 const greetings = [
     "Selamat ulang tahun! ❤️ Semoga hari ini menjadi hari paling menyenangkan untukmu.",
     "Semoga semua impian dan harapanmu satu per satu bisa terwujud. ✨",
@@ -49,7 +62,11 @@ function nextGreeting() {
     }
 }
 
-// KADO
+
+// ===================================
+// KOTAK HADIAH
+// ===================================
+
 let tapCount = 0;
 
 function tapGift() {
@@ -82,16 +99,22 @@ function tapGift() {
         gift.classList.add("opened");
 
         document.getElementById("giftInstruction").textContent =
-            "KADO TERBUKA!";
+            "KADO TERBUKA! 🎉";
 
         setTimeout(() => {
             showPage("prankPage");
             startPrank();
-        }, 700);
+        }, 1100);
     }
 }
 
+
+// ===================================
 // PRANK IPHONE
+// ===================================
+
+let prankTimer = null;
+
 function startPrank() {
     const progress = document.getElementById("loadingProgress");
     const message = document.getElementById("prankText");
@@ -99,8 +122,30 @@ function startPrank() {
 
     let value = 0;
 
-    const loading = setInterval(() => {
+    // Reset tampilan prank
+    progress.style.width = "0%";
+    message.textContent = "Hadiah sedang diproses...";
+
+    delivery.classList.add("hidden");
+
+    document.getElementById("prankReveal")
+        .classList.add("hidden");
+
+    document.getElementById("prankButton")
+        .classList.add("hidden");
+
+    document.getElementById("deliveryCounter")
+        .textContent = "Ketukan: 0 / 3";
+
+    deliveryCount = 0;
+
+    if (prankTimer) {
+        clearInterval(prankTimer);
+    }
+
+    prankTimer = setInterval(() => {
         value += 10;
+
         progress.style.width = value + "%";
 
         if (value === 30) {
@@ -108,7 +153,8 @@ function startPrank() {
         }
 
         if (value === 60) {
-            message.textContent = "Menghubungkan ke pengiriman...";
+            message.textContent =
+                "Menghubungkan ke pengiriman...";
         }
 
         if (value === 90) {
@@ -116,26 +162,35 @@ function startPrank() {
         }
 
         if (value >= 100) {
-            clearInterval(loading);
+            clearInterval(prankTimer);
+            prankTimer = null;
 
             message.textContent =
                 "Pengiriman siap! Silakan konfirmasi.";
 
             delivery.classList.remove("hidden");
         }
+
     }, 400);
 }
 
-// KONFIRMASI PENGIRIMAN 3X
+
+// ===================================
+// KONFIRMASI PENGIRIMAN
+// ===================================
+
 let deliveryCount = 0;
 
 function tapDelivery() {
+    if (deliveryCount >= 3) return;
+
     deliveryCount++;
 
     document.getElementById("deliveryCounter").textContent =
         "Ketukan: " + deliveryCount + " / 3";
 
     if (deliveryCount >= 3) {
+
         document.getElementById("deliveryArea")
             .classList.add("hidden");
 
@@ -150,7 +205,106 @@ function tapDelivery() {
     }
 }
 
+
+// ===================================
 // HADIAH ASLI
+// ===================================
+
 function goToRealGift() {
     showPage("realGiftPage");
+}
+
+
+// ===================================
+// SCRAPBOOK DIGITAL
+// ===================================
+
+const scrapbookPages = [
+
+    `<h2>Happy Birthday! 🎂</h2>
+    
+     <p>Selamat ulang tahun! Semoga selalu bahagia, sehat, dan dikelilingi orang-orang baik.</p>
+     <div class="decoration">🎀 🌸 💗</div>`,
+
+    `<h2>Our Memories 📸</h2>
+     <p>Beberapa kenangan kecil yang selalu punya tempat spesial.</p>
+     <div class="decoration">📷 💕 🌷</div>`,
+
+    `<h2>For You 💌</h2>
+     <p>Terima kasih sudah menjadi kakak yang luar biasa. Semoga semua impianmu tercapai.</p>
+     <div class="decoration">💗 🧸 ✨</div>`,
+
+    `<h2>Stay Happy! 🌸</h2>
+     <p>Jangan lupa bahagia. Kamu pantas mendapatkan banyak hal baik dalam hidup.</p>
+     <div class="decoration">🎂 🎁 💖</div>`
+
+];
+
+let currentPage = 0;
+
+
+// ===================================
+// BUKA SCRAPBOOK
+// ===================================
+
+function openScrapbook() {
+
+    document.querySelector(".book-cover")
+        .classList.add("hidden");
+
+    document.getElementById("bookPages")
+        .classList.remove("hidden");
+
+    currentPage = 0;
+
+    showScrapbookPage();
+}
+
+
+// ===================================
+// TAMPILKAN HALAMAN SCRAPBOOK
+// ===================================
+
+function showScrapbookPage() {
+
+    document.getElementById("pageContent").innerHTML =
+        scrapbookPages[currentPage];
+
+    document.getElementById("pageNumber").textContent =
+        `Page ${currentPage + 1} / ${scrapbookPages.length}`;
+}
+
+
+// ===================================
+// PINDAH HALAMAN SCRAPBOOK
+// ===================================
+
+function changePage(direction) {
+
+    currentPage += direction;
+
+    if (currentPage < 0) {
+        currentPage = 0;
+    }
+
+    if (currentPage >= scrapbookPages.length) {
+        currentPage = scrapbookPages.length - 1;
+    }
+
+    showScrapbookPage();
+}
+
+
+function revealScrapbook() {
+    const giftIntro = document.getElementById("realGiftIntro");
+    const gift = document.querySelector("#realGiftIntro .real-gift");
+    const scrapbook = document.getElementById("scrapbook");
+
+    gift.style.pointerEvents = "none";
+    gift.classList.add("opening");
+
+    setTimeout(() => {
+        giftIntro.classList.add("hidden");
+        scrapbook.classList.remove("hidden");
+    }, 800);
 }
