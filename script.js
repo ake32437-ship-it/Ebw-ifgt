@@ -230,9 +230,9 @@ const scrapbookPages = [
 
      <div class="decoration">😝 😁 🎵</div>`,
 
-    `<h2>Our Memories 📸</h2>
+    `<h2>Happy Birthday! 🎂</h2>
 
-     <img src="foto/foto2.jpg" class="memory-photo">
+     <img src="IMG-20261206-WA0000.jpg" class="memory-photo">
 
      <p>Beberapa kenangan kecil yang selalu punya tempat spesial.</p>
 
