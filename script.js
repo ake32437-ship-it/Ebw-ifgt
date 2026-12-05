@@ -219,26 +219,43 @@ function goToRealGift() {
 // SCRAPBOOK DIGITAL
 // ===================================
 
+
 const scrapbookPages = [
 
     `<h2>Happy Birthday! 🎂</h2>
-    
+
+     <img src="IMG-20240829-WA0001.jpg" class="memory-photo">
+
      <p>Selamat ulang tahun! Semoga selalu bahagia, sehat, dan dikelilingi orang-orang baik.</p>
+
      <div class="decoration">🎀 🌸 💗</div>`,
 
     `<h2>Our Memories 📸</h2>
+
+     <img src="foto/foto2.jpg" class="memory-photo">
+
      <p>Beberapa kenangan kecil yang selalu punya tempat spesial.</p>
+
      <div class="decoration">📷 💕 🌷</div>`,
 
     `<h2>For You 💌</h2>
+
+     <img src="foto/foto3.jpg" class="memory-photo">
+
      <p>Terima kasih sudah menjadi kakak yang luar biasa. Semoga semua impianmu tercapai.</p>
+
      <div class="decoration">💗 🧸 ✨</div>`,
 
     `<h2>Stay Happy! 🌸</h2>
+
+     <img src="foto/foto4.jpg" class="memory-photo">
+
      <p>Jangan lupa bahagia. Kamu pantas mendapatkan banyak hal baik dalam hidup.</p>
+
      <div class="decoration">🎂 🎁 💖</div>`
 
 ];
+
 
 let currentPage = 0;
 
