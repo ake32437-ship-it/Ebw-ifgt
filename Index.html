@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Birthday Gift ❤️</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <!-- HALAMAN SURAT -->
+    <section id="letterPage" class="page active">
+        <div class="letter-container">
+            <p class="small-title">A SPECIAL MESSAGE FOR YOU</p>
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+                <div class="letter-paper">
+                    <span>💌</span>
+                    <p>A little surprise</p>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart">♥</div>
+            </div>
+
+            <h2>You've Got a Letter!</h2>
+            <p class="description">
+                Ada sesuatu yang ingin aku sampaikan.
+            </p>
+
+            <button class="button" onclick="openLetter()">
+                Buka Surat 💌
+            </button>
+        </div>
+    </section>
+
+
+    <!-- HALAMAN UCAPAN -->
+    <section id="greetingPage" class="page">
+        <div class="content">
+            <p class="small-title">A DAY JUST FOR YOU</p>
+            <h1>Happy Birthday! 🎂</h1>
+
+            <div class="cake">🎂</div>
+
+            <div class="message-card">
+                <p id="greetingText">
+                    Selamat ulang tahun! ❤️
+                </p>
+            </div>
+
+            <div class="progress">
+                <span id="greetingNumber">1 / 4</span>
+            </div>
+
+            <button class="button" onclick="nextGreeting()">
+                Selanjutnya →
+            </button>
+        </div>
+    </section>
+
+
+    <!-- HALAMAN KADO -->
+    <section id="giftPage" class="page">
+        <div class="content">
+            <p class="small-title">A LITTLE SURPRISE</p>
+            <h1>Something For You! 🎁</h1>
+
+            <p class="description">
+                Aku sudah menyiapkan hadiah.
+                Coba buka kadonya!
+            </p>
+
+            <div id="giftBox" class="gift-box" onclick="tapGift()">
+                <div class="gift-lid"></div>
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                </div>
+            </div>
+
+            <h3 id="tapCounter">Ketuk 0 / 3</h3>
+            <p id="giftInstruction">
+                Ketuk kotak hadiah sebanyak 3 kali!
+            </p>
+        </div>
+    </section>
+
+
+    <!-- HALAMAN PRANK -->
+    
+<section id="prankPage" class="page">
+    <div class="content">
+        <p class="small-title">CONGRATULATIONS!</p>
+        <h1>YOU WON! 🎉</h1>
+
+        <div class="iphone">📱</div>
+
+        <h2>iPhone 13 Pro Max!</h2>
+
+        <p id="prankText">
+            Hadiah sedang diproses...
+        </p>
+
+        <div class="loading-bar">
+            <div id="loadingProgress"></div>
+        </div>
+
+        <div id="deliveryArea" class="hidden">
+            <p>📦 Paket siap dikirim!</p>
+            <button class="button" onclick="tapDelivery()">
+                KETUK 3X UNTUK MELANJUTKAN
+            </button>
+            <p id="deliveryCounter">Ketukan: 0 / 3</p>
+        </div>
+
+        <h2 id="prankReveal" class="hidden">
+            HAHAHA KENA PRANK! 🤣
+        </h2>
+
+        <button id="prankButton" class="button hidden"
+            onclick="goToRealGift()">
+            AMBIL HADIAH ASLI 🎁
+        </button>
+    </div>
+</section>
+
+
+    <!-- HALAMAN HADIAH ASLI -->
+    <section id="realGiftPage" class="page">
+        <div class="content">
+            <p class="small-title">THE REAL SURPRISE</p>
+
+            <h1>HAHAHA KENA PRANK! 🤣</h1>
+
+            <p class="description">
+                Tenang, masih ada hadiah asli buat kamu!
+            </p>
+
+            <div class="real-gift">🎁</div>
+
+            <h2>Surprise! ❤️</h2>
+
+            <p>
+                Semoga kamu suka dengan hadiah ini.
+                Jangan lupa bahagia selalu!
+            </p>
+        </div>
+    </section>
+
+    <script src="Script.js"></script>
+</body>
+</html>

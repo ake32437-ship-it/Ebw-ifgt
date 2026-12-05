@@ -1,0 +1,347 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe4ec, #fff5f7);
+    color: #713c50;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 25px 18px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-container,
+.content {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #d17c9d;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    margin: 20px 0 10px;
+}
+
+.description {
+    color: #a8788b;
+    line-height: 1.7;
+    margin: 15px 0 25px;
+}
+
+/* AMPLOP */
+
+.envelope {
+    position: relative;
+    width: 250px;
+    height: 170px;
+    margin: 50px auto 35px;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #eaa7bd;
+    border-radius: 5px;
+}
+
+.letter-paper {
+    position: absolute;
+    width: 85%;
+    height: 135px;
+    background: #fffdf9;
+    top: 10px;
+    left: 7.5%;
+    z-index: 2;
+    border-radius: 5px;
+    padding: 15px;
+    transition: 0.8s;
+}
+
+.letter-paper span {
+    font-size: 35px;
+}
+
+.letter-paper p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #f4b8ca;
+    clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    background: #e58fab;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 0.7s;
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 5;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 28px;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope.open .letter-paper {
+    transform: translateY(-100px);
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+/* TOMBOL */
+
+.button {
+    background: #df83a5;
+    color: white;
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px #df83a544;
+    transition: 0.2s;
+}
+
+.button:active {
+    transform: scale(0.94);
+}
+
+/* UCAPAN */
+
+.cake {
+    font-size: 85px;
+    margin: 30px 0;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.message-card {
+    background: #fff;
+    padding: 28px 20px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #c77b9220;
+    min-height: 110px;
+    display: grid;
+    place-items: center;
+    line-height: 1.8;
+}
+
+.progress {
+    color: #d17c9d;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* KADO */
+
+.gift-box {
+    position: relative;
+    width: 150px;
+    height: 140px;
+    margin: 65px auto 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gift-body {
+    position: absolute;
+    width: 140px;
+    height: 100px;
+    bottom: 0;
+    left: 5px;
+    background: #ef86a7;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    background: #ffe5a7;
+    left: 57px;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 155px;
+    height: 32px;
+    background: #d96e91;
+    top: 8px;
+    left: -2px;
+    border-radius: 5px;
+    z-index: 2;
+    transition: 0.5s;
+}
+
+.gift-box::before,
+.gift-box::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 25px;
+    border: 7px solid #ffe5a7;
+    border-radius: 50% 50% 0 50%;
+    top: -8px;
+    z-index: 3;
+}
+
+.gift-box::before {
+    left: 42px;
+    transform: rotate(25deg);
+}
+
+.gift-box::after {
+    right: 42px;
+    transform: rotate(65deg);
+}
+
+/* EFEK SOBEK */
+
+.gift-box.tear-1 {
+    transform: rotate(-8deg) scale(0.95);
+}
+
+.gift-box.tear-1 .gift-lid {
+    transform: rotate(-12deg) translateY(-10px);
+}
+
+.gift-box.tear-2 {
+    transform: rotate(8deg) scale(0.9);
+}
+
+.gift-box.tear-2 .gift-body {
+    clip-path: polygon(
+        0 0, 40% 5%, 50% 25%,
+        65% 5%, 100% 0, 100% 100%, 0 100%
+    );
+}
+
+.gift-box.tear-2 .gift-lid {
+    transform: rotate(20deg) translate(15px, -15px);
+}
+
+.gift-box.opened {
+    transform: scale(0.2) rotate(30deg);
+    opacity: 0;
+}
+
+#tapCounter {
+    color: #d17c9d;
+    margin: 15px;
+}
+
+/* PRANK IPHONE */
+
+.iphone {
+    font-size: 110px;
+    margin: 25px;
+    animation: phonePop 1s ease;
+}
+
+@keyframes phonePop {
+    from {
+        transform: scale(0) rotate(-30deg);
+    }
+    to {
+        transform: scale(1) rotate(0);
+    }
+}
+
+.loading-bar {
+    width: 100%;
+    height: 10px;
+    background: #f4cbd9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+#loadingProgress {
+    width: 0%;
+    height: 100%;
+    background: #d96e91;
+    border-radius: 20px;
+    transition: width 0.2s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.real-gift {
+    font-size: 110px;
+    margin: 35px;
+    animation: bounce 1.5s infinite;
+}
