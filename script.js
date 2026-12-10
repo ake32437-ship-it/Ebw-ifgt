@@ -240,7 +240,7 @@ const scrapbookPages = [
 
     `<h2>For You 💌</h2>
  
-     <img src="foto/foto3.jpg" class="memory-photo">
+     <img src="IMG-20261209-WA0012(1).jpg" class="memory-photo">
 
      <p>Nggak kerasa sekarang udah umur 25 tahun. Moga rezeki nya di permudah biar bisa ngasih THR🤭 xixixi.</p>
 
