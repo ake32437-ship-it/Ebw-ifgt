@@ -43,7 +43,7 @@ const greetings = [
     "Selamat ulang tahun! ❤️ Semoga hari ini menjadi hari paling menyenangkan untukmu.",
     "Semoga semua impian dan harapanmu satu per satu bisa terwujud. ✨",
     "Jangan lupa jaga kesehatan, tetap semangat, dan jangan terlalu sering sedih ya!",
-    "Terima kasih sudah menjadi kakak yang baik. Sekarang waktunya membuka hadiah! 🎁"
+    "Terima kasih sudah menjadi seseorang kakak yang baik. Sekarang waktunya membuka hadiah! 🎁"
 ];
 
 let greetingIndex = 0;
@@ -247,7 +247,6 @@ const scrapbookPages = [
      <div class="decoration">💗 🧸 ✨</div>`,
 
 ];
-
 
 let currentPage = 0;
 
