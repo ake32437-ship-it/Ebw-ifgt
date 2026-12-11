@@ -244,7 +244,7 @@ const scrapbookPages = [
 
      <p>Nggak kerasa sekarang udah umur 25 tahun. Moga rezeki nya di permudah biar bisa ngasih THR🤭 xixixi.</p>
 
-     <div class="decoration">💗 🧸 ✨</div>`,
+     <div class="decoration">💗 🧸 ✨</div>
 
 ];
 
