@@ -246,14 +246,6 @@ const scrapbookPages = [
 
      <div class="decoration">💗 🧸 ✨</div>`,
 
-    `<h2>Stay Happy! 🌸</h2>
-
-     <img src="foto/foto4.jpg" class="memory-photo">
-
-     <p>Jangan lupa bahagia. Kamu pantas mendapatkan banyak hal baik dalam hidup.</p>
-
-     <div class="decoration">🎂 🎁 💖</div>`
-
 ];
 
 
